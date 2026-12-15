@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gotadoce · Confeitaria em Valinhos</title>
+<meta name="description" content="Bolos, brigadeiros e caixas de presente feitos à mão, sob encomenda, em Valinhos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2ebe0; --paper-2:#e8dece; --ink:#26170f; --ink-2:#5b4637; --choc:#1d120c; --terra:#b2552f;
+  --serif:'Gloock',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+.lab{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+
+/* topo */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:18px var(--pad);color:var(--paper);transition:background .4s,color .4s}
+.top.claro{background:rgba(242,235,224,.92);color:var(--ink);backdrop-filter:blur(8px)}
+.abertura .palco::before{content:"";position:absolute;inset:0 0 auto 0;height:140px;z-index:1;background:linear-gradient(180deg,rgba(29,18,12,.55),rgba(29,18,12,0))}
+.top .marca{font:400 26px/1 var(--serif);text-decoration:none;letter-spacing:-.01em}
+.top a.pedir{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:4px}
+
+/* abertura: foto em tela cheia que aproxima com a rolagem */
+.abertura{height:220vh;position:relative;background:var(--choc)}
+.abertura .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.abertura .midia{position:absolute;inset:0;transform:scale(calc(1.02 + var(--p,0)*.18));transform-origin:72% 55%;will-change:transform}
+.h-mob{display:none}@media(max-width:760px){.h-desk{display:none}.h-mob{display:block}.abertura .midia::after{background:linear-gradient(0deg,rgba(29,18,12,.75) 0%,rgba(29,18,12,.1) 50%,rgba(29,18,12,0) 100%)!important}.abertura .frase2{display:none}}
+.abertura .midia::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,18,12,.62) 0%,rgba(29,18,12,.15) 55%,rgba(29,18,12,0) 100%)}
+.abertura .texto{position:absolute;left:var(--pad);bottom:clamp(40px,9vh,110px);max-width:min(620px,86vw);color:var(--paper)}
+.abertura h1{font:400 clamp(52px,8.4vw,128px)/.92 var(--serif);letter-spacing:-.025em}
+.abertura h1 em{font-style:normal;color:#e9b48f}
+.abertura p{margin-top:22px;max-width:34ch;font-size:clamp(16px,1.4vw,19px);opacity:.9}
+.abertura .frase2{display:none;position:absolute;right:var(--pad);top:22%;max-width:22ch;color:var(--paper);
+  font:400 clamp(28px,3.4vw,48px)/1.05 var(--serif);opacity:calc((var(--p,0) - .45)*3);transform:translateY(calc((1 - var(--p,0))*40px))}
+
+@media(min-width:1100px){.abertura .frase2{display:block}}
+/* cardápio: cada produto é uma cena */
+.cardapio{padding:clamp(80px,12vw,160px) 0 40px}
+.cab{padding:0 var(--pad);display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:clamp(48px,7vw,96px)}
+.cab h2{font:400 clamp(40px,6vw,88px)/.95 var(--serif);letter-spacing:-.02em;max-width:12ch}
+.cab p{max-width:40ch;color:var(--ink-2)}
+@media(min-width:900px){.cab{grid-template-columns:1.3fr 1fr;align-items:end}}
+
+.prato{display:grid;grid-template-columns:1fr;margin-bottom:clamp(56px,9vw,140px)}
+.prato .foto{aspect-ratio:3/4;overflow:hidden}
+.prato .foto img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.prato:hover .foto img{transform:scale(1.03)}
+.prato .info{padding:28px var(--pad) 0}
+.prato .num{font:400 15px/1 var(--serif);color:var(--terra)}
+.prato h3{font:400 clamp(34px,4.6vw,68px)/.98 var(--serif);letter-spacing:-.02em;margin:14px 0 16px}
+.prato p{color:var(--ink-2);max-width:36ch}
+.prato .acao{display:inline-flex;gap:10px;align-items:center;margin-top:26px;font:600 13px/1 var(--sans);
+  letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.prato .acao:hover{color:var(--terra);border-color:var(--terra)}
+@media(min-width:900px){
+  .prato{grid-template-columns:repeat(12,1fr);align-items:end}
+  .prato .foto{grid-column:1/8}
+  .prato .info{grid-column:8/13;padding:0 var(--pad) 40px 48px}
+  .prato.inv .foto{grid-column:6/13;order:2}
+  .prato.inv .info{grid-column:1/6;order:1;padding:0 0 40px var(--pad)}
+  .prato.mini .foto{grid-column:3/8}
+}
+.lista{padding:0 var(--pad);display:grid;grid-template-columns:1fr;border-top:1px solid rgba(38,23,15,.18)}
+.lista a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid rgba(38,23,15,.18);text-decoration:none}
+.lista b{font:400 clamp(24px,2.6vw,34px)/1.1 var(--serif);font-weight:400}
+.lista span{font-size:14px;color:var(--ink-2)}
+.lista a:hover b{color:var(--terra)}
+@media(min-width:900px){.lista{grid-template-columns:1fr 1fr;column-gap:64px}}
+
+/* natal: faixa escura */
+.natal{background:var(--choc);color:var(--paper);display:grid;grid-template-columns:1fr}
+.natal .foto{min-height:70vh}
+.natal .txt{padding:clamp(48px,8vw,120px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+.natal .lab{color:#e9b48f}
+.natal h2{font:400 clamp(46px,6.6vw,104px)/.92 var(--serif);letter-spacing:-.025em;margin:22px 0 26px}
+.natal p{max-width:38ch;opacity:.85}
+.natal .acao{align-self:flex-start;margin-top:36px;background:var(--paper);color:var(--choc);text-decoration:none;
+  font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:18px 26px}
+.natal .acao:hover{background:#e9b48f}
+@media(min-width:900px){.natal{grid-template-columns:1fr 1fr}.natal .foto{min-height:100vh}}
+
+/* ateliê */
+.atelie{position:relative;height:90vh;overflow:hidden}
+.atelie .midia{position:absolute;inset:-8% 0;transform:translateY(calc(var(--q,0)*-6%))}
+.atelie::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(0deg,rgba(29,18,12,.72),rgba(29,18,12,0))}
+.atelie blockquote{z-index:1;position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(32px,7vh,90px);color:var(--paper);
+  font:400 clamp(30px,4.4vw,64px)/1 var(--serif);letter-spacing:-.02em;max-width:16ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+
+/* como pedir */
+.passos{padding:clamp(80px,11vw,150px) var(--pad);display:grid;gap:40px;grid-template-columns:1fr}
+.passos h2{font:400 clamp(38px,5vw,72px)/.95 var(--serif);letter-spacing:-.02em}
+.passos ol{list-style:none;display:grid;gap:0;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:64px 1fr;padding:26px 0;border-top:1px solid rgba(38,23,15,.18)}
+.passos li::before{content:counter(p,decimal-leading-zero);font:400 22px/1.2 var(--serif);color:var(--terra)}
+.passos li b{display:block;font-weight:600;margin-bottom:4px}
+.passos li span{color:var(--ink-2)}
+@media(min-width:900px){.passos{grid-template-columns:1fr 1.2fr;gap:96px}}
+
+footer{background:var(--paper-2);padding:clamp(56px,8vw,100px) var(--pad) 36px}
+footer .grande{font:400 clamp(64px,15vw,240px)/.8 var(--serif);letter-spacing:-.04em;color:var(--ink)}
+footer .linha{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;margin-top:40px;font-size:15px;color:var(--ink-2)}
+footer .linha a{text-decoration:none;border-bottom:1px solid currentColor}
+
+.sobe{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.sobe.ok{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .abertura{height:100vh}.abertura .midia{transform:none}.abertura .frase2{display:none}
+  .sobe{opacity:1;transform:none;transition:none}.atelie .midia{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="marca" href="#">gotadoce</a>
+  <a class="pedir" href="https://wa.me/5519971192224?text=Oi%2C%20Gotadoce!%20Quero%20fazer%20uma%20encomenda.">Encomendar</a>
+</header>
+
+<section class="abertura" id="abertura">
+  <div class="palco">
+    <div class="midia">
+      <img class="h-desk" src="img/hero.jpg" alt="Bolo de morango sobre bancada de pedra, à luz da janela">
+      <video class="h-mob" id="heroVideo" muted playsinline loop autoplay preload="metadata" poster="img/hero-vertical.jpg">
+        <source src="img/hero.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="texto">
+      <span class="lab">Confeitaria artesanal · Valinhos, SP</span>
+      <h1 style="margin-top:20px">Doce feito em casa, <em>pra dividir.</em></h1>
+      <p>Bolos, brigadeiros e caixas de presente, feitos à mão e só por encomenda.</p>
+    </div>
+    <p class="frase2">Feito sob encomenda, do jeito que você pediu.</p>
+  </div>
+</section>
+
+<section class="cardapio" id="cardapio">
+  <div class="cab sobe">
+    <h2>O que sai da nossa cozinha</h2>
+    <p>Tudo sob encomenda. Escolha, toque em “pedir” e a conversa já abre no WhatsApp com o pedido escrito.</p>
+  </div>
+
+  <article class="prato sobe">
+    <div class="foto"><img src="img/confete.jpg" alt="Bolo de chantilly com granulado colorido num suporte de cerâmica" loading="lazy"></div>
+    <div class="info">
+      <span class="num">01</span>
+      <h3>Bolo confete</h3>
+      <p>Chantilly, granulado colorido e borda feita no bico. O bolo de aniversário que todo mundo lembra.</p>
+      <a class="acao" href="https://wa.me/5519971192224?text=Oi%2C%20Gotadoce!%20Quero%20encomendar%20o%20bolo%20confete.">Pedir este →</a>
+    </div>
+  </article>
+
+  <article class="prato inv sobe">
+    <div class="foto"><img src="img/caixa-brigadeiro.jpg" alt="Caixa aberta com brigadeiros e uma fatia de bolo com creme" loading="lazy"></div>
+    <div class="info">
+      <span class="num">02</span>
+      <h3>Caixa de brigadeiros com fatia</h3>
+      <p>Brigadeiros sortidos e uma fatia de bolo recheado, na caixa pronta pra presentear.</p>
+      <a class="acao" href="https://wa.me/5519971192224?text=Oi%2C%20Gotadoce!%20Quero%20encomendar%20a%20caixa%20de%20brigadeiros%20com%20fatia.">Pedir este →</a>
+    </div>
+  </article>
+
+  <article class="prato mini sobe">
+    <div class="foto"><img src="img/fondue.jpg" alt="Caixa com coração de chocolate, morangos, uvas verdes e brownies" loading="lazy"></div>
+    <div class="info">
+      <span class="num">03</span>
+      <h3>Caixa de fondue</h3>
+      <p>Coração de chocolate cremoso, morangos, uvas e brownie em pedaços.</p>
+      <a class="acao" href="https://wa.me/5519971192224?text=Oi%2C%20Gotadoce!%20Quero%20encomendar%20a%20caixa%20de%20fondue.">Pedir este →</a>
+    </div>
+  </article>
+
+  <div class="lista sobe">
+    <a href="https://wa.me/5519971192224?text=Oi%2C%20Gotadoce!%20Quero%20encomendar%20o%20bolo%20de%20morango."><b>Bolo de morango</b><span>pedir</span></a>
+    <a href="https://wa.me/5519971192224?text=Oi%2C%20Gotadoce!%20Quero%20encomendar%20um%20bent%C3%B4%20cake."><b>Bentô cake</b><span>pedir</span></a>
+    <a href="https://wa.me/5519971192224?text=Oi%2C%20Gotadoce!%20Quero%20encomendar%20um%20naked%20cake."><b>Naked cake</b><span>pedir</span></a>
+    <a href="https://wa.me/5519971192224?text=Oi%2C%20Gotadoce!%20Quero%20encomendar%20o%20kit%20de%20cookies%20e%20brownie."><b>Cookies e brownie</b><span>pedir</span></a>
+  </div>
+</section>
+
+<section class="natal" id="natal">
+  <div class="foto"><img src="img/presente.jpg" alt="Mãos segurando a caixa de presente com cookies e brownies, luzes de Natal ao fundo" loading="lazy"></div>
+  <div class="txt sobe">
+    <span class="lab">Encomendas de fim de ano</span>
+    <h2>O presente que todo mundo abre na hora.</h2>
+    <p>Caixas com cookies, brownies e chocolate, com cartão de presente. Para a família, o amigo secreto e a equipe do trabalho.</p>
+    <a class="acao" href="https://wa.me/5519971192224?text=Oi%2C%20Gotadoce!%20Quero%20saber%20das%20caixas%20de%20Natal.">Reservar caixas de Natal</a>
+  </div>
+</section>
+
+<section class="atelie" id="atelie">
+  <div class="midia"><img src="img/atelie.jpg" alt="Mãos confeitando a borda de um bolo com chantilly" loading="lazy"></div>
+  <blockquote>Tudo feito à mão, um pedido de cada vez.</blockquote>
+</section>
+
+<section class="passos" id="como-pedir">
+  <h2 class="sobe">Como encomendar</h2>
+  <ol class="sobe">
+    <li><div><b>Escolha o doce</b><span>No cardápio acima ou mande uma foto do que você imaginou.</span></div></li>
+    <li><div><b>Combine pelo WhatsApp</b><span>Data, tamanho, sabor e recado no cartão.</span></div></li>
+    <li><div><b>Retire ou combine a entrega</b><span>Prazo e entrega a gente acerta na conversa.</span></div></li>
+  </ol>
+</section>
+
+<footer>
+  <div class="grande">gotadoce</div>
+  <div class="linha">
+    <span>Confeitaria artesanal em Valinhos, SP</span>
+    <a href="https://wa.me/5519971192224">(19) 97119-2224</a>
+    <a href="https://instagram.com/gotadocegourmet">@gotadocegourmet</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const ab = document.getElementById('abertura'), at = document.getElementById('atelie');
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pend = false;
+  function medir(){
+    pend = false;
+    const vh = innerHeight, r = ab.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+    ab.style.setProperty('--p', p.toFixed(4));
+    document.querySelector('.top').classList.toggle('claro', r.bottom < 80);
+    const a = at.getBoundingClientRect();
+    const q = Math.min(1, Math.max(-1, (vh/2 - (a.top + a.height/2)) / vh));
+    at.style.setProperty('--q', q.toFixed(4));
+  }
+  if (!reduz){ addEventListener('scroll', () => { if(!pend){ pend = true; requestAnimationFrame(medir); } }, {passive:true}); addEventListener('resize', medir); medir(); }
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('ok'); io.unobserve(e.target); } }), {threshold:.15});
+  document.querySelectorAll('.sobe').forEach(el => io.observe(el));
+  // sem vídeo, fica a foto (poster)
+  const v = document.getElementById('heroVideo');
+  v.addEventListener('error', () => {}, true);
+})();
+</script>
+</body>
+</html>
